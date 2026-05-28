@@ -17,9 +17,22 @@
 ## Calendar Layout
 
 - Standard monthly grid: 7 columns (weekdays) × up to 6 rows
-- Each month = one page at the selected page size
-- Calendar grid fills the page as closely as possible with minimal margin
+- Each month tile is exactly the selected Calendar Size — grid cell dimensions are fixed and consistent across all months
+- Calendar grid fills the tile as closely as possible with minimal margin
 - "Wk" week number column appears as the leftmost column (before weekday columns), only when Display Week Numbers is on
+
+### Cut Marks
+
+- Printed at the corners of each calendar tile boundary on the page
+- Fixed light grey color (`#CCCCCC`), not user-configurable
+- Short tick lines (~3mm), outside the tile area so they don't overlap calendar content. 1mm thickness
+- **Outside edge suppression:** if the tiled months fill the page exactly (e.g. 4× A6 on A4), cut marks on the outer page edges are omitted — only interior tile boundary marks are drawn. If there is any unused space around the tiled area, all cut marks including outer edges are shown.
+
+### Gutter Between Tiles
+
+- Fixed small gutter between tiled months on a page (e.g. 1mm)
+- Small enough to be invisible if cut in a single pass between tiles
+- Not user-configurable
 
 ---
 
@@ -33,11 +46,12 @@
 **First Month:** (separate fields for month and year)
 May | 2026
 
-**Number of Months (pages):**
+**Number of Months:**
 
 - 1–40
-- Each month is generated as its own page at the selected page size
-- Multi-month option: select a paper size to print multiple months on a single sheet (e.g. 2-up, 4-up). Available multi-up layouts depend on selected page size.
+- The number of calendar months to generate
+- Months are tiled onto pages automatically at the maximum that fit per page (based on Calendar Size, Calendar Month Orientation, and Page Size)
+- Total pages = `ceil(number of months / months per page)`
 
 **First Day of the Week:**
 Sunday
@@ -85,13 +99,23 @@ Yes / No
 **Border Line Width (pt):**
 0.5
 
-**Page Size:**
+**Calendar Size:**
+A5
+
+- The dimensions of a single calendar month block
+- Same size options as Page Size: Letter, Legal, Tabloid, C, D, E, A0–A7, B0–B7
+
+**Calendar Orientation:**
+Portrait | Landscape
+
+- Controls the orientation of each individual calendar month block
+
+**Paper Size:**
 Letter / A Size (8.5" x 11")
 
 - Supported: Letter, Legal, Tabloid, C, D, E, A0–A7, B0–B7
-
-**Page Orientation:**
-Portrait
+- Months per page is calculated automatically as the maximum that fit: `floor(page_width / cal_width) × floor(page_height / cal_height)`, using the selected Calendar Size and Calendar Orientation
+- If Calendar Size ≥ Page Size, one month per page
 
 **Language (for generated PDF content):**
 English | Traditional Chinese | Simplified Chinese
