@@ -1,77 +1,110 @@
-issues
+# Free Printable PDF Calendar
 
-- weekday name is too long, add option for abbrev
-- fill a5 size better, less margin.
-- add b sizes
-- add `Wk` as header for wk number
+## Tech Stack
 
-CSS + HTML and translating to pdf with puppeteer / other libraries nextjs
-PDFCalendar.com
+- **Framework:** Next.js (App Router)
+- **PDF generation:** Server-side via Puppeteer (Next.js API route)
+  - Live preview renders calendar as HTML/CSS in the browser (client component)
+  - On "Download PDF", the same HTML/CSS is sent to a `/api/generate-pdf` route
+  - Puppeteer renders it at exact page dimensions and returns the PDF file
+  - Chinese fonts (Noto Sans SC, Noto Sans TC) are hosted server-side — no large client downloads
+- **PDF units:** pt (points) throughout
+- **Scope:** Desktop-only web UI, English-only UI. Generated PDFs support English, Traditional Chinese, Simplified Chinese.
+- **No existing code** — greenfield build
 
-Chinese
+---
 
-Free Printable Blank 1-Page PDF Calendar
-PDF One Month per Page— the traditional calendar format
-Print 12 (or more) pages in one PDF, one month on each page.
-PDF 12 Weeks per Page— our custom paper-saving format
-Up to a 52 weeks (1 year) on a page while leaving space to write on each day!
-Make Your Own One Month Per Page Calendar Printout
-Click Download Calendar PDF below to download your customized blank 1-page PDF calendar. With this calendar creator you may choose your page size, including Letter (aka A size, 8.5" x 11"), Legal (8.5" x 14"), Tabloid (aka B size, 11" x 17"), C size (17" x 22"), D size (22" x 34"), E size (34" x 44"), and A0, A1, A2, A3, A4, A5, A6, and A7 formats. You may customize the calendar printout by choosing the day of the week that should appear in the leftmost column, the number of weeks you want to print out on one page, and whether or not to display ISO-8601 week numbers, and also the (optional) title you want to print out on the top of the page. You may also choose the language to display the calendar in.
-Title:
+## Calendar Layout
 
-Month Year (e.g. May 2026)
-First Month:
+- Standard monthly grid: 7 columns (weekdays) × up to 6 rows
+- Each month = one page at the selected page size
+- Calendar grid fills the page as closely as possible with minimal margin
+- "Wk" week number column appears as the leftmost column (before weekday columns), only when Display Week Numbers is on
+
+---
+
+## Form Fields & Options
+
+**Title Format:**
+
+- Options: `Month Year` (e.g. May 2026) | `Year Month` (e.g. 2026 May) | `Month` (e.g. May) | `No title`
+- Title applies to each generated month page individually (e.g. each page auto-displays its own month/year per selected format)
+
+**First Month:** (separate fields for month and year)
 May | 2026
 
-Number of Months (i.e. number of pages):
-1
+**Number of Months (pages):**
 
-First day of the week:
+- 1–40
+- Each month is generated as its own page at the selected page size
+- Multi-month option: select a paper size to print multiple months on a single sheet (e.g. 2-up, 4-up). Available multi-up layouts depend on selected page size.
+
+**First Day of the Week:**
 Sunday
 
-Shading:
+**Weekday Label Format:**
+
+- Options: Full (e.g. Monday) | 3-char (e.g. Mon) | 2-char (e.g. Mo) | 1-char (e.g. M)
+
+**Shading:**
 Shade days not in month
 
-Shading Color:
-EEEEEE (should accept HTML color name (e.g. Blue), or hex RGB color (e.g. 0000FF))
+**Shading Color:**
+Color picker (any color) — default #EEEEEE
 
-Display Week Numbers (ISO-8601):
-Yes/No
+**Display Week Numbers (ISO-8601):**
+Yes / No
 
-Display Day of the Year (1-365):
-Yes/No
+- When Yes: a `Wk` column header appears on the left, with week numbers in that column for each row
 
-Font:
-Arial
+**Display Day of the Year (1–365):**
+Yes / No
 
-Day Label Align:
+**Font:**
+
+- Options: Arial | Times New Roman | Courier New | Georgia | Verdana
+- Note: for Chinese language output, a CJK-compatible font (Noto Sans SC / Noto Sans TC) is used automatically regardless of this selection
+
+**Day Label Align:**
 Left
 
-Day Label Color:
-000000 (should accept HTML color name (e.g. Blue), or hex RGB color (e.g. 0000FF))
+**Day Label Color:**
+Color picker (any color) — default #000000
 
-Day Label Font Size (pt):
+**Day Label Font Size (pt):**
 7
 
-Show Months in Boxes:
-Show Abbreviated Months (Jan, Feb, etc)
+**Cross-month Day Labels (days that belong to adjacent months within the grid):**
 
-Show Borders:
-Yes/No
+- Option A: Show as `MM/DD` (e.g. `01/30` for Jan 30 appearing in the Feb grid)
+- Option B: No month label — show day number only (e.g. `30`)
 
-Border Line Width (mm):
-0.2
+**Show Borders:**
+Yes / No
 
-Page Size:
+**Border Line Width (pt):**
+0.5
+
+**Page Size:**
 Letter / A Size (8.5" x 11")
 
-Margin (mm):
-10
+- Supported: Letter, Legal, Tabloid, C, D, E, A0–A7, B0–B7
 
-Page Orientation:
+**Page Orientation:**
 Portrait
 
-Language:
-English
+**Language (for generated PDF content):**
+English | Traditional Chinese | Simplified Chinese
 
-Download pdf calendar
+---
+
+## Live Preview
+
+- Calendar renders live in the browser as the user changes options
+- No state persistence — form resets on page reload
+
+---
+
+## Actions
+
+Download PDF Calendar
